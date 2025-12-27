@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Veil — Encrypted Social</title>
+    <meta
+      name="description"
+      content="Veil is an encrypted social app for private posts, circles, and messaging on-chain."
+    />
+
+    <link rel="icon" href="/veil-favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:title" content="Veil — Encrypted Social" />
+    <meta
+      property="og:description"
+      content="Veil is an encrypted social app for private posts, circles, and messaging on-chain."
+    />
+    <meta property="og:type" content="website" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Veil — Encrypted Social" />
+    <meta
+      name="twitter:description"
+      content="Veil is an encrypted social app for private posts, circles, and messaging on-chain."
+    />
+
+    <!-- Polyfill for libraries expecting Node's `global` in the browser (fixes blank screen crash) -->
+    <script>
+      // eslint-disable-next-line no-var
+      var global = globalThis;
+    </script>
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

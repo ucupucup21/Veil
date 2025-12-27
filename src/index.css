@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary: 50 95% 52%;
+    --primary-foreground: 0 0% 0%;
+    --background: 240 33% 3%;
+    --foreground: 0 0% 92%;
+    --card: 240 20% 8%;
+    --card-foreground: 0 0% 92%;
+    --popover: 240 33% 6%;
+    --popover-foreground: 0 0% 92%;
+    --secondary: 240 20% 12%;
+    --secondary-foreground: 0 0% 92%;
+    --muted: 240 20% 15%;
+    --muted-foreground: 0 0% 62%;
+    --accent: 50 95% 52%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 72% 65%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 20% 18%;
+    --input: 240 20% 18%;
+    --ring: 50 95% 52%;
+    --radius: 0.75rem;
+    --sidebar-background: 240 33% 4%;
+    --sidebar-foreground: 0 0% 92%;
+    --sidebar-primary: 50 95% 52%;
+    --sidebar-primary-foreground: 0 0% 0%;
+    --sidebar-accent: 240 20% 12%;
+    --sidebar-accent-foreground: 0 0% 92%;
+    --sidebar-border: 240 20% 18%;
+    --sidebar-ring: 50 95% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    @apply overflow-x-hidden;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans antialiased overflow-x-hidden;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-card/80 backdrop-blur-xl border border-border;
+  }
+  
+  .glass-hover {
+    @apply glass transition-all duration-300 hover:border-primary/30;
+  }
+  
+  .veil-glow {
+    box-shadow: 0 0 20px hsl(50 95% 52% / 0.3);
+  }
+  
+  .veil-glow-sm {
+    box-shadow: 0 0 10px hsl(50 95% 52% / 0.2);
+  }
+  
+  .encrypted-blur {
+    filter: blur(8px);
+    user-select: none;
+  }
+  
+  .tier-human {
+    @apply bg-muted text-muted-foreground;
+  }
+  
+  .tier-contributor {
+    @apply bg-primary/20 text-primary;
+  }
+  
+  .tier-core {
+    @apply bg-primary text-primary-foreground;
+  }
+  
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent;
+  }
+
+  .safe-area-pb {
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer utilities {
+  @media (min-width: 375px) {
+    .xs\:block {
+      display: block;
+    }
+    .xs\:inline {
+      display: inline;
+    }
+  }
+}
+
+@keyframes spark {
+  0% { transform: scale(0); opacity: 1; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+.animate-spark {
+  animation: spark 0.5s ease-out forwards;
+}
